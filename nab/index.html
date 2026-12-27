@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>nab: any link in, readable text out</title>
+<meta name="description" content="nab turns any link into structured text an AI assistant can use: web pages, documents, feeds, pictures, audio and video. Few tokens, on your own machine.">
+<link rel="canonical" href="https://mikkoparkkola.github.io/nab/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="nab: any link in, readable text out">
+<meta property="og:description" content="Web pages, documents, feeds, pictures, audio and video as structured text for AI assistants. Few tokens, on your own machine.">
+<meta property="og:url" content="https://mikkoparkkola.github.io/nab/">
+<style>
+  :root{color-scheme:light dark;--bg:#fff;--soft:#f5f7fa;--line:#d9dfe6;--fg:#1c2128;--mut:#57606c;--ac:#1f5fbf;--on:#fff}
+  @media (prefers-color-scheme:dark){:root{--bg:#0c0d10;--soft:#15171c;--line:#23262e;--fg:#e8eaed;--mut:#9aa1ad;--ac:#7fb3ff;--on:#0c0d10}}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--fg);font:17px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+  .wrap{max-width:880px;margin:0 auto;padding:0 24px}
+  header{padding:72px 0 40px}
+  .name{font-weight:700;color:var(--ac);margin:0 0 12px}
+  h1{font-size:clamp(32px,6vw,48px);line-height:1.12;letter-spacing:-.02em;margin:0 0 16px}
+  .lead{font-size:19px;color:var(--mut);max-width:60ch;margin:0 0 28px}
+  h2{font-size:25px;letter-spacing:-.01em;line-height:1.25;margin:0 0 10px}
+  h3{font-size:17px;margin:0 0 4px}
+  section{padding:44px 0;border-top:1px solid var(--line)}
+  section>p{max-width:66ch;color:var(--mut);margin:0 0 20px}
+  a{color:var(--ac)}
+  code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+  code{font-size:.92em}
+  pre{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:0;font-size:14px;line-height:1.55;overflow-x:auto}
+  .btns{margin-top:22px;display:flex;gap:12px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:9px 18px;border-radius:8px;border:1px solid var(--line);text-decoration:none;color:var(--fg);font-weight:600;font-size:16px}
+  .btn.first{background:var(--ac);border-color:var(--ac);color:var(--on)}
+  table{border-collapse:collapse;width:100%;font-size:16px}
+  th,td{text-align:left;vertical-align:top;padding:10px 16px 10px 0;border-bottom:1px solid var(--line)}
+  thead th{color:var(--mut);font-weight:600;font-size:14px}
+  tbody th{font-weight:600;width:34%}
+  .bars{display:grid;grid-template-columns:auto 1fr;gap:12px 16px;align-items:center;margin:0 0 14px}
+  .bar{height:30px;border-radius:5px;background:var(--line)}
+  .bar.nab{background:var(--ac);width:6.7%}
+  .num{font-variant-numeric:tabular-nums}
+  .points{margin-top:18px;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:26px 36px}
+  .points p{margin:0;color:var(--mut);font-size:16px}
+  .small{font-size:14px;color:var(--mut)}
+  footer{border-top:1px solid var(--line);padding:32px 0 56px;color:var(--mut);font-size:15px}
+  footer a{margin-right:18px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <p class="name">nab</p>
+  <h1>Any link in, readable text out</h1>
+  <p class="lead">Give nab a link and your AI assistant gets text it can work with, whether the link leads to a web page, a document, a feed, a picture, a podcast or a video. It runs on your own machine.</p>
+  <pre>brew install MikkoParkkola/tap/nab
+nab fetch https://en.wikipedia.org/wiki/Helsinki</pre>
+  <div class="btns">
+    <a class="btn first" href="#start">Get started</a>
+    <a class="btn" href="https://github.com/MikkoParkkola/nab">View on GitHub</a>
+  </div>
+</header>
+
+<section>
+  <h2>What you get for each kind of link</h2>
+  <table>
+    <thead><tr><th scope="col">The link leads to</th><th scope="col">nab gives</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">A web page</th><td>The content with its headings, tables and links, without the menus and scripts</td></tr>
+      <tr><th scope="row">A PDF, Word, Excel or PowerPoint file</th><td>Its text, with sections, tables, sheets and slides kept apart</td></tr>
+      <tr><th scope="row">A Google Doc, Sheet or Slides</th><td>The content, and the comments if you ask for them</td></tr>
+      <tr><th scope="row">An RSS or Atom feed</th><td>A list of entries with title, date and link</td></tr>
+      <tr><th scope="row">A picture</th><td>The words in it, and what it shows (on a Mac)</td></tr>
+      <tr><th scope="row">Audio or video</th><td>What is said, and who says it where the speakers can be told apart. If you ask for a video’s pictures (on a Mac), also the words on the screen and what each scene shows</td></tr>
+    </tbody>
+  </table>
+</section>
+
+<section>
+  <h2>A fifteenth of the size</h2>
+  <p>An AI assistant pays for every word it reads, in money, in time and in memory. This is the Wikipedia article on Helsinki, first as the web server sends it and then as nab gives it.</p>
+  <div class="bars" role="img" aria-label="523,000 tokens as sent, 35,000 tokens through nab">
+    <span class="num">523,000 tokens</span><span class="bar"></span>
+    <span class="num">35,000 tokens</span><span class="bar nab"></span>
+  </div>
+  <p class="small">Tokens are the word pieces AI models count. Measured with nab 0.16.1 and the o200k_base token counter on 27 December 2026. Other pages save more or less.</p>
+</section>
+
+<section>
+  <h2>What sets it apart</h2>
+  <div class="points">
+    <div><h3>It stays on your machine</h3><p>No account, no API key and no service in between. Speech and pictures are turned into text by models that run on your own computer.</p></div>
+    <div><h3>It can read what you can read</h3><p>nab uses the logins your browser already has, so pages behind a sign-in work too. A login goes only to the site it belongs to, and one option turns this off.</p></div>
+    <div><h3>It guards your assistant</h3><p>Web pages can hide instructions meant for AI. nab checks each page for them, withholds what it finds and tells you.</p></div>
+    <div><h3>It says what is missing</h3><p>If a page was cut short, needs a real browser or has more pages to follow, nab says so, so your assistant does not take half a page for the whole.</p></div>
+  </div>
+</section>
+
+<section id="start">
+  <h2>Get started</h2>
+  <p>nab runs on macOS, Linux and Windows.</p>
+  <pre># macOS and Linux
+brew install MikkoParkkola/tap/nab
+
+# anywhere with Rust
+cargo install nab
+
+# connect it to an AI assistant, for example Claude Code
+nab mcp install --client claude-code</pre>
+  <p style="margin-top:20px">Ready-made downloads for all three systems are on the <a href="https://github.com/MikkoParkkola/nab/releases">releases page</a>. To turn speech into text, run <code>nab models fetch fluidaudio</code> once on a Mac with Apple silicon; the <a href="https://github.com/MikkoParkkola/nab#readme">README</a> has the steps for other computers.</p>
+</section>
+
+<footer>
+  <a href="https://github.com/MikkoParkkola/nab">GitHub</a>
+  <a href="https://github.com/MikkoParkkola/nab/wiki">Wiki</a>
+  <a href="https://github.com/MikkoParkkola/nab/releases">Releases</a>
+  <a href="https://github.com/MikkoParkkola/nab/blob/main/LICENSE">Licence</a>
+  <a href="https://mikkoparkkola.github.io/">More tools</a>
+</footer>
+
+</div>
+</body>
+</html>
